@@ -1,0 +1,80 @@
+{
+  "_comment": "Illustrative sample disclosure evidence and deterministic conflict-of-interest graph resolution output.",
+  "sample_context": {
+    "organization": "National Infrastructure & Defense Procurement Board",
+    "policy_name": "Defense Procurement Review Conflict Policy 2026",
+    "activity_type": "PROCUREMENT_REVIEW",
+    "assignment_date": "2026-08-20",
+    "participant": {
+      "stable_entity_key": "ENT-PERSON-ALICE-100",
+      "display_name": "Alice Chen",
+      "entity_type": "PERSON",
+      "role": "Senior Procurement Reviewer"
+    },
+    "bidding_vendor": {
+      "stable_entity_key": "ENT-VENDOR-APEX-DEFENSE",
+      "display_name": "Apex Defense Solutions LLC",
+      "entity_type": "VENDOR"
+    }
+  },
+  "disclosure_evidence_source": {
+    "source_key": "ETHICS-DISCLOSURE-2026-Q3",
+    "source_type": "DISCLOSURE_FILING",
+    "kind": "IPFS",
+    "immutable_id": "QmProcurementConflictProof2026XYZ9876543210AlphaBeta",
+    "primary_url": "https://gateway.pinata.cloud/ipfs/QmProcurementConflictProof2026XYZ9876543210AlphaBeta",
+    "fallback_url": "https://cloudflare-ipfs.com/ipfs/QmProcurementConflictProof2026XYZ9876543210AlphaBeta",
+    "declared_effective_date": "2026-01-01",
+    "declared_expiration_date": "NONE"
+  },
+  "evidence_payload_content": {
+    "filer_name": "Alice Chen",
+    "reporting_period": "2026-Q3",
+    "disclosures": [
+      {
+        "organization_name": "Apex Defense Solutions LLC",
+        "entity_key": "ENT-VENDOR-APEX-DEFENSE",
+        "relationship_type": "OWNERSHIP",
+        "position_title": "Co-founder & Shareholder",
+        "compensation": "EQUITY",
+        "ownership_percentage_band": "5_TO_20_PERCENT",
+        "materiality_band": "BLOCKING",
+        "effective_date": "2026-01-01",
+        "expiration_date": "NONE",
+        "description": "Alice Chen holds 12% direct equity ownership in Apex Defense Solutions LLC"
+      }
+    ]
+  },
+  "consensus_normalized_edges": [
+    {
+      "edge_id": "1",
+      "subject_entity_key": "ENT-PERSON-ALICE-100",
+      "related_entity_key": "ENT-VENDOR-APEX-DEFENSE",
+      "related_entity_type": "VENDOR",
+      "relationship_category": "OWNERSHIP",
+      "direction": "SUBJECT_TO_RELATED",
+      "normalized_relationship_text": "Alice Chen holds 12% direct equity ownership in Apex Defense Solutions LLC",
+      "benefit_type": "EQUITY",
+      "ownership_percentage_band": "5_TO_20_PERCENT",
+      "materiality_band": "BLOCKING",
+      "effective_date": "2026-01-01",
+      "expiration_date": "NONE",
+      "materiality": 3,
+      "is_active": true
+    }
+  ],
+  "deterministic_assignment_resolution": {
+    "policy_id": "1",
+    "participant_entity_key": "ENT-PERSON-ALICE-100",
+    "counterparty_entity_key": "ENT-VENDOR-APEX-DEFENSE",
+    "activity_key": "PROCUREMENT_REVIEW_NAVY_RADAR",
+    "assignment_date": "2026-08-20",
+    "verdict": "PROHIBITED",
+    "verdict_code": "4",
+    "highest_materiality": "BLOCKING",
+    "matched_edge_count": "1",
+    "matched_edge_ids": "1",
+    "matched_categories": "OWNERSHIP",
+    "resolution_rationale": "Participant holds 12% direct equity ownership (OWNERSHIP, BLOCKING) in bidding vendor ENT-VENDOR-APEX-DEFENSE. Under Procurement Review Policy Section 4.1, OWNERSHIP triggers mandatory PROHIBITED."
+  }
+}
